@@ -1,65 +1,41 @@
 <div align="center">
 
-![ReconstructAI banner](assets/banner.svg)
+![ReconstructAI — Intelligent Image Inpainting](assets/banner.svg)
 
-# ReconstructAI
-### Intelligent Image Inpainting with Convolutional Autoencoders and Conditional GANs
+**Reconstruct missing image regions. Preserve the visible world.**
 
-**Five architecture families · Ten experimental variants · 20,000 aligned face images**
+[![PyTorch](https://img.shields.io/badge/PyTorch-Research-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+![Models](https://img.shields.io/badge/Variants-10-6478cf)
+![Dataset](https://img.shields.io/badge/CelebA-20%2C000%20images-1e9b96)
+![Status](https://img.shields.io/badge/Demo-Under%20validation-dc9a32)
 
-![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C?logo=pytorch&logoColor=white)
-![Data](https://img.shields.io/badge/Dataset-CelebA%20subset-0F766E)
-![Research](https://img.shields.io/badge/Experiments-Completed-2563EB)
-![Demo](https://img.shields.io/badge/Web%20demo-Quality%20review%20pending-D97706)
+**[Methodology](#research-methodology) · [Results](#results) · [Code](#repository-and-code) · [Limitations](#limitations)**
 
 </div>
 
-## Overview
+---
 
-ReconstructAI studies the reconstruction of masked facial-image regions using models **trained from scratch**, progressing from convolutional baselines to a gated, context-aware conditional GAN. The objective is to generate *plausible* missing content while retaining observed pixels—not to guarantee recovery of the original appearance.
+## What is ReconstructAI?
 
-**Current status:** Model experiments and comparative evaluation completed. A Gradio prototype runs inference, but external-image reconstruction quality has **not passed acceptance testing**. We are investigating blurry and distorted outputs before calling the application production-ready.
+A comparative deep-learning research project investigating **image inpainting using convolutional autoencoders and conditional GANs**. Five model families were developed into ten experimental variants, with particular attention to reconstructing masked regions while preserving observed pixels.
 
-## Research pipeline
+![Reconstruction pipeline](assets/pipeline.svg)
 
-```mermaid
-flowchart LR
-    A[Aligned RGB image] --> B[Rectangle or irregular mask]
-    B --> C[Damaged RGB plus binary mask]
-    C --> D[Generator prediction]
-    D --> E[Composite missing pixels]
-    E --> F[Masked-region evaluation]
-```
+### Research at a glance
 
-## Dataset
+| Dataset | Experiments | Evaluation | Best masked MAE |
+|:--:|:--:|:--:|:--:|
+| **20,000** aligned CelebA images | **10** variants | **24,000** final-subset reconstructions | **0.07771** |
 
-[CelebA](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) contains 202,599 aligned face images and 10,177 identities. The project selected a **20,000-image subset**, with official identity-disjoint splits.
+> **Current limitation:** The prototype web application runs inference, but blurry and distorted results on user-uploaded images have **not** passed visual acceptance testing. Stronger average metrics do not mean all reconstructions look realistic.
 
-| Split | Images |
-|---|---:|
-| Train | 14,000 |
-| Validation | 3,000 |
-| Test | 3,000 |
+## Results
 
-Images are processed at **128 × 128 RGB**. Missing pixels are represented by a fourth binary mask channel (1 = missing).
+![Comparative masked MAE](assets/performance.svg)
 
-## Architectures and variants
+Final comparative subset: **400 test images × 6 mask conditions × 10 variants**. Lower MAE is better. This subset is exploratory because test results were consulted during development.
 
-Five baseline families: **custom CNN, convolutional autoencoder, U-Net, variational autoencoder, and conditional GAN**.
-
-The comparative study additionally includes an optimized U-Net and four successive GAN configurations:
-
-1. Baseline conditional GAN.
-2. Optimized GAN — SSIM/edge-aware objectives.
-3. Enhanced GAN — gated convolutions, dilated residual processing, simplified masked attention, global/local discrimination.
-4. Stabilized GAN — stabilization training and verified checkpoint recovery.
-5. Targeted refinement GAN — region-aware masking, texture and boundary objectives.
-
-## Comparative results
-
-The final comparative subset evaluated **10 variants × 400 test images × 6 mask conditions = 24,000 reconstructions**.
-
-| Model | Masked MAE ↓ | PSNR (dB) ↑ | SSIM ↑ |
+| Architecture / variant | Masked MAE ↓ | PSNR (dB) ↑ | SSIM ↑ |
 |---|---:|---:|---:|
 | Custom CNN | 0.09616 | 17.62 | 0.4920 |
 | Convolutional autoencoder | 0.10368 | 17.07 | 0.4700 |
@@ -68,30 +44,46 @@ The final comparative subset evaluated **10 variants × 400 test images × 6 mas
 | Baseline conditional GAN | 0.09852 | 17.52 | 0.4829 |
 | Optimized U-Net | 0.09449 | 17.61 | 0.5088 |
 | Optimized GAN | 0.09364 | 17.80 | 0.5074 |
-| Enhanced GAN | 0.08837 | 18.19 | 0.5482 |
-| Stabilized GAN | 0.08088 | 18.60 | 0.5684 |
-| **Targeted refinement GAN** | **0.07771** | **18.95** | **0.5855** |
+| Enhanced GAN — Phase 3 | 0.08837 | 18.19 | 0.5482 |
+| Stabilized GAN — Phase 4 | 0.08088 | 18.60 | 0.5684 |
+| **Targeted refinement GAN — Phase 5** | **0.07771** | **18.95** | **0.5855** |
 
-These scores reflect masked-region agreement on this evaluation subset. They **do not establish perceptual realism or reliable performance on arbitrary user-uploaded portraits**. Earlier test results informed development; later test-subset results should be interpreted as exploratory.
+The 480-reconstruction multi-region diagnostic found Phase 5 had lower masked MAE than Phase 4 in **77.5%** of cases. That diagnostic does not establish perceptual fidelity.
 
-## Source code and testing
+## Research methodology
 
-The repository now includes a reusable, **model-independent inference core**:
+1. **Data:** 20,000 aligned CelebA faces at 128 × 128; identity-disjoint training (14k), validation (3k) and testing (3k).
+2. **Corruption:** Rectangular and irregular masks; 1 denotes missing pixels, 0 denotes visible pixels.
+3. **Input:** Three damaged normalized RGB channels plus one mask channel.
+4. **Models:** Custom CNN, autoencoder, U-Net, VAE, conditional GAN, and progressive optimized/enhanced/stabilized/refined variants.
+5. **Output:** Predicted RGB is composited *only* within missing regions.
+6. **Evaluation:** Masked MAE, PSNR, SSIM and visual review. Pixel metrics alone cannot verify realism.
+
+## Repository and code
 
 ```text
-ReconstructAI/
-├── assets/banner.svg
+ReconstructAI-Image-Inpainting/
+├── assets/
+│   ├── banner.svg
+│   ├── performance.svg
+│   └── pipeline.svg
 ├── src/
-│   ├── __init__.py
-│   ├── inference.py
-│   └── masks.py
-├── tests/test_inference.py
+│   ├── inference.py       # 4-channel preprocessing + compositing
+│   └── masks.py           # deterministic rectangle masks
+├── tests/
+│   └── test_inference.py  # inference contract tests
+├── examples/
+│   └── README.md          # gallery publication policy
 ├── docs/
+│   ├── EXPERIMENT_LOG.md
+│   ├── QUALITY_DIAGNOSTIC.md
+│   ├── LIMITATIONS_AND_REVIEW.md
+│   └── REPRODUCIBILITY.md
 ├── requirements.txt
 └── README.md
 ```
 
-### Install and test
+### Clone and test the inference utilities
 
 ```bash
 git clone https://github.com/Nikhil306-ctrl/ReconstructAI-Image-Inpainting.git
@@ -100,26 +92,28 @@ python -m pip install -r requirements.txt
 python -m pytest -q
 ```
 
-### Inference API
+The reusable `src.inference.reconstruct(model, image, mask, device)` function accepts a **compatible loaded PyTorch generator** and returns native 128 × 128 output plus a full-resolution composite that retains all visible original pixels.
 
-`src.inference.reconstruct(model, image, mask, device)` accepts a **loaded, compatible trained PyTorch generator**, a PIL RGB image and a PIL binary mask. It returns a native 128 × 128 reconstruction and an original-resolution composite that keeps visible source pixels unchanged.
-
-**Important:** The repository does not yet include a complete trained-model loader, architecture definitions or downloadable checkpoints. Therefore it is **not yet an end-to-end runnable trained-model application**. The included tests use a synthetic generator to check the preprocessing and pixel-preservation contract, not model quality.
+**The full trained model architecture definitions, checkpoint loader and complete training notebook are not yet integrated.** The utility tests use a synthetic generator for correctness checks; they do not test reconstruction quality. The repository is not yet a one-command trained-model deployment.
 
 ## Documentation
 
-- [Complete experiment history](docs/EXPERIMENT_LOG.md)
-- [Limitations, faculty review and next steps](docs/LIMITATIONS_AND_REVIEW.md)
-- [Reproducibility and inference contract](docs/REPRODUCIBILITY.md)
+| Resource | What it contains |
+|---|---|
+| [Experiment log](docs/EXPERIMENT_LOG.md) | Model evolution and quantitative results |
+| [Quality diagnostic](docs/QUALITY_DIAGNOSTIC.md) | 480-case region/mask study |
+| [Reproducibility](docs/REPRODUCIBILITY.md) | Dataset, tensor contract, evaluation protocols |
+| [Limitations and faculty review](docs/LIMITATIONS_AND_REVIEW.md) | Known failures and next steps |
 
-## Web demonstration — work in progress
+## Limitations
 
-The prototype has three tabs: Smart Reconstruction, Model Comparison, and Research Dashboard. The Gradio application has run successfully, but manual-mask results on external portraits exposed substantial blur and distortion. Direct model-inference parity with the training pipeline was confirmed on one validation example; **end-to-end brush handling and external-image generalization remain under investigation**.
+- The model operates at **128 × 128**; resizing generated content does not recover high-frequency detail.
+- Real uploaded images can differ substantially from the aligned training portraits.
+- Hair, facial features, glasses, skin texture and complex backgrounds can be distorted or blurred.
+- Synthetic masks are not a complete substitute for arbitrary user brush strokes.
+- Inpainting creates plausible content; it cannot guarantee recovery of the true missing content.
+- CelebA images, private uploads and model checkpoints are **not redistributed**.
 
-The repository includes tested inference utilities but does **not yet** contain the full verified training source, generator architecture/checkpoint loader, generated datasets, or a validated deployable app. They should not be represented as published or reproducible here until added and tested.
+---
 
-## Limitations and responsible use
-
-Native generation is limited to 128 × 128. Details such as glasses, hair strands, skin texture, expression and identity may be inaccurate. Some regions (including neck, frames/accessories and complex backgrounds) lack targeted validation. Inpainting synthesizes plausible pixels rather than retrieving factual hidden content.
-
-CelebA images and model weights are not redistributed here. Use only portraits for which appropriate rights and consent exist.
+<div align="center"><sub>Academic deep-learning research · ReconstructAI · PyTorch</sub></div>
