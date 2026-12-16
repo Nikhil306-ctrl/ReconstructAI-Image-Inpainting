@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520"><rect width="1000" height="520" rx="22" fill="#101629"/><text x="45" y="55" fill="#fff" font-family="Arial" font-weight="bold" font-size="29">Model performance · masked MAE ↓</text><text x="45" y="85" fill="#9daac7" font-family="Arial" font-size="16">400 test images · 6 masks · 24,000 evaluations</text><g font-family="Arial" font-size="16" fill="#e3e8f6">
+<text x="45" y="135">Convolutional AE</text><rect x="260" y="118" width="650" height="24" rx="6" fill="#465579"/><text x="925" y="136">0.10368</text>
+<text x="45" y="176">VAE</text><rect x="260" y="159" width="624" height="24" rx="6" fill="#465579"/><text x="900" y="177">0.09946</text>
+<text x="45" y="217">U-Net</text><rect x="260" y="200" width="620" height="24" rx="6" fill="#465579"/><text x="896" y="218">0.09888</text>
+<text x="45" y="258">Baseline GAN</text><rect x="260" y="241" width="618" height="24" rx="6" fill="#465579"/><text x="894" y="259">0.09852</text>
+<text x="45" y="299">Optimized GAN</text><rect x="260" y="282" width="587" height="24" rx="6" fill="#6572ad"/><text x="863" y="300">0.09364</text>
+<text x="45" y="340">Enhanced GAN</text><rect x="260" y="323" width="554" height="24" rx="6" fill="#7385cf"/><text x="830" y="341">0.08837</text>
+<text x="45" y="381">Stabilized GAN</text><rect x="260" y="364" width="507" height="24" rx="6" fill="#8b9ee8"/><text x="783" y="382">0.08088</text>
+<text x="45" y="422">Refinement GAN</text><rect x="260" y="405" width="487" height="24" rx="6" fill="#5be0cc"/><text x="763" y="423" fill="#5be0cc">0.07771</text>
+</g><text x="45" y="482" font-family="Arial" font-size="14" fill="#9daac7">Lower masked pixel error does not guarantee photorealistic reconstruction.</text></svg>
