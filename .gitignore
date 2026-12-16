@@ -221,3 +221,32 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# ReconstructAI project assets
+CelebA/
+celeba/
+img_align_celeba/
+data/
+datasets/
+checkpoints/
+weights/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.zip
+*.7z
+*.tar
+*.tar.gz
+results/
+outputs/
+runs/
+web_app/diagnostics/
+quality_audit/
+hair_quality_audit/
+final_comprehensive_evaluation/
+uploads/
+private/
+.env.*
