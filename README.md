@@ -1,5 +1,7 @@
 <div align="center">
 
+![ReconstructAI banner](assets/banner.svg)
+
 # ReconstructAI
 ### Intelligent Image Inpainting with Convolutional Autoencoders and Conditional GANs
 
@@ -72,6 +74,38 @@ The final comparative subset evaluated **10 variants × 400 test images × 6 mas
 
 These scores reflect masked-region agreement on this evaluation subset. They **do not establish perceptual realism or reliable performance on arbitrary user-uploaded portraits**. Earlier test results informed development; later test-subset results should be interpreted as exploratory.
 
+## Source code and testing
+
+The repository now includes a reusable, **model-independent inference core**:
+
+```text
+ReconstructAI/
+├── assets/banner.svg
+├── src/
+│   ├── __init__.py
+│   ├── inference.py
+│   └── masks.py
+├── tests/test_inference.py
+├── docs/
+├── requirements.txt
+└── README.md
+```
+
+### Install and test
+
+```bash
+git clone https://github.com/Nikhil306-ctrl/ReconstructAI-Image-Inpainting.git
+cd ReconstructAI-Image-Inpainting
+python -m pip install -r requirements.txt
+python -m pytest -q
+```
+
+### Inference API
+
+`src.inference.reconstruct(model, image, mask, device)` accepts a **loaded, compatible trained PyTorch generator**, a PIL RGB image and a PIL binary mask. It returns a native 128 × 128 reconstruction and an original-resolution composite that keeps visible source pixels unchanged.
+
+**Important:** The repository does not yet include a complete trained-model loader, architecture definitions or downloadable checkpoints. Therefore it is **not yet an end-to-end runnable trained-model application**. The included tests use a synthetic generator to check the preprocessing and pixel-preservation contract, not model quality.
+
 ## Documentation
 
 - [Complete experiment history](docs/EXPERIMENT_LOG.md)
@@ -82,7 +116,7 @@ These scores reflect masked-region agreement on this evaluation subset. They **d
 
 The prototype has three tabs: Smart Reconstruction, Model Comparison, and Research Dashboard. The Gradio application has run successfully, but manual-mask results on external portraits exposed substantial blur and distortion. Direct model-inference parity with the training pipeline was confirmed on one validation example; **end-to-end brush handling and external-image generalization remain under investigation**.
 
-The repository does **not yet** contain the full verified training source, checkpoints, generated datasets, or a validated deployable app. They should not be represented as published or reproducible here until added and tested.
+The repository includes tested inference utilities but does **not yet** contain the full verified training source, generator architecture/checkpoint loader, generated datasets, or a validated deployable app. They should not be represented as published or reproducible here until added and tested.
 
 ## Limitations and responsible use
 
