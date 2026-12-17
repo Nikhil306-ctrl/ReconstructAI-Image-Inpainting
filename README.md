@@ -9,7 +9,7 @@
 ![Dataset](https://img.shields.io/badge/CelebA-20%2C000%20images-1e9b96)
 ![Status](https://img.shields.io/badge/Demo-Under%20validation-dc9a32)
 
-**[Methodology](#research-methodology) · [Results](#results) · [Code](#repository-and-code) · [Limitations](#limitations)**
+**[Results](#results) · [Architecture](#architecture) · [Methodology](#research-methodology) · [Source](#repository-and-code) · [Limitations](#limitations)**
 
 </div>
 
@@ -50,6 +50,31 @@ Final comparative subset: **400 test images × 6 mask conditions × 10 variants*
 
 The 480-reconstruction multi-region diagnostic found Phase 5 had lower masked MAE than Phase 4 in **77.5%** of cases. That diagnostic does not establish perceptual fidelity.
 
+## Architecture
+
+The project uses a shared **4-channel masked-image input**, with the generated RGB composited only in the missing region. Explore the actual research design and model progression:
+
+| Pipeline | Autoencoder | U-Net | Conditional GAN |
+|:--:|:--:|:--:|:--:|
+| Mask → generator → composite | Encoder → bottleneck → decoder | Encoder ↔ skip connections ↔ decoder | Generator + adversarial discriminator |
+
+**[Open the four architecture diagrams and detailed explanations](docs/ARCHITECTURES.md)**
+
+### Model development
+
+```mermaid
+flowchart LR
+    A["Baseline GAN<br/>MAE 0.09852"] --> B["Optimized GAN<br/>0.09364"]
+    B --> C["Phase 3 · Enhanced<br/>0.08837"]
+    C --> D["Phase 4 · Stabilized<br/>0.08088"]
+    D --> E["Phase 5 · Targeted refinement<br/>0.07771"]
+    style A fill:#172844,color:#fff,stroke:#7d8af2
+    style B fill:#172844,color:#fff,stroke:#7d8af2
+    style C fill:#302450,color:#fff,stroke:#ae8bff
+    style D fill:#302450,color:#fff,stroke:#ae8bff
+    style E fill:#0e474b,color:#fff,stroke:#42d9d1
+```
+
 ## Research methodology
 
 1. **Data:** 20,000 aligned CelebA faces at 128 × 128; identity-disjoint training (14k), validation (3k) and testing (3k).
@@ -63,7 +88,7 @@ The 480-reconstruction multi-region diagnostic found Phase 5 had lower masked MA
 
 ```text
 ReconstructAI-Image-Inpainting/
-├── assets/
+├── docs/ARCHITECTURES.md  # architecture diagrams and progression\n├── assets/
 │   ├── banner.svg
 │   ├── performance.svg
 │   └── pipeline.svg
@@ -100,7 +125,7 @@ The reusable `src.inference.reconstruct(model, image, mask, device)` function ac
 
 | Resource | What it contains |
 |---|---|
-| [Experiment log](docs/EXPERIMENT_LOG.md) | Model evolution and quantitative results |
+| [Architecture diagrams](docs/ARCHITECTURES.md) | Pipeline, autoencoder, U-Net and conditional GAN |\n| [Notebook source map](docs/NOTEBOOK_SOURCE_MAP.md) | Maps actual Colab code cells to models and evaluation |\n| [Experiment log](docs/EXPERIMENT_LOG.md) | Model evolution and quantitative results |
 | [Quality diagnostic](docs/QUALITY_DIAGNOSTIC.md) | 480-case region/mask study |
 | [Reproducibility](docs/REPRODUCIBILITY.md) | Dataset, tensor contract, evaluation protocols |
 | [Limitations and faculty review](docs/LIMITATIONS_AND_REVIEW.md) | Known failures and next steps |
