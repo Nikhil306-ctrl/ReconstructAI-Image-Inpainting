@@ -21,9 +21,15 @@ A comparative deep-learning research project investigating **image inpainting us
 
 ![Reconstruction pipeline](assets/pipeline.svg)
 
-### Visual reconstruction gallery
+### Reconstruction gallery · actual notebook outputs
 
-The genuine **Original → Masked → Reconstructed** gallery is being curated from executed notebook outputs. We will not publish substitute AI-generated faces, or present unverified sample outputs as research evidence. [See gallery publication requirements](examples/README.md).
+**Original → Masked input → Phase 5 reconstruction** is the primary visual comparison. A six-example mixed-region gallery has been prepared from the executed notebook, covering **eyes, mouth, cheek, hair, irregular eye masks and jaw**.
+
+The gallery image is **not yet hosted in this repository**. It must be uploaded as `examples/real_reconstructions.jpg` before embedding it publicly. No synthetic portraits or invented before/after images are substituted. See [gallery provenance and upload checklist](examples/GALLERY.md).
+
+<!-- Once the reviewed genuine image has been uploaded, replace this comment with:
+![Six genuine ReconstructAI before/masked/reconstructed comparisons](examples/real_reconstructions.jpg)
+-->
 
 ### Research at a glance
 
@@ -124,6 +130,13 @@ python -m pytest -q
 The reusable `src.inference.reconstruct(model, image, mask, device)` function accepts a **compatible loaded PyTorch generator** and returns native 128 × 128 output plus a full-resolution composite that retains all visible original pixels.
 
 **The full trained model architecture definitions, checkpoint loader and complete training notebook are not yet integrated.** The utility tests use a synthetic generator for correctness checks; they do not test reconstruction quality. The repository is not yet a one-command trained-model deployment.
+
+## Explore the research
+
+| Visuals | Experiments | Implementation |
+|---|---|---|
+| [Architecture diagrams](docs/ARCHITECTURES.md) | [Full comparison](#results) | [Notebook source map](docs/NOTEBOOK_SOURCE_MAP.md) |
+| [Gallery provenance](examples/GALLERY.md) | [Experiment log](docs/EXPERIMENT_LOG.md) | [Reproducibility](docs/REPRODUCIBILITY.md) |
 
 ## Documentation
 
