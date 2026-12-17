@@ -21,15 +21,13 @@ A comparative deep-learning research project investigating **image inpainting us
 
 ![Reconstruction pipeline](assets/pipeline.svg)
 
-### Reconstruction gallery · actual notebook outputs
+## Reconstruction gallery · real notebook outputs
 
-**Original → Masked input → Phase 5 reconstruction** is the primary visual comparison. A six-example mixed-region gallery has been prepared from the executed notebook, covering **eyes, mouth, cheek, hair, irregular eye masks and jaw**.
+Six mixed-region examples from the executed Colab notebook, showing **Original → Masked → Phase 5 reconstruction**. The samples include eyes, mouth, cheek, hair, irregular eye masks and jaw. These are model outputs, not AI-generated replacements; reconstruction quality varies by mask.
 
-The gallery image is **not yet hosted in this repository**. It must be uploaded as `examples/real_reconstructions.jpg` before embedding it publicly. No synthetic portraits or invented before/after images are substituted. See [gallery provenance and upload checklist](examples/GALLERY.md).
+![ReconstructAI original, masked and Phase 5 reconstructed examples](examples/real_reconstructions.jpg)
 
-<!-- Once the reviewed genuine image has been uploaded, replace this comment with:
-![Six genuine ReconstructAI before/masked/reconstructed comparisons](examples/real_reconstructions.jpg)
--->
+[View the gallery at full size](examples/real_reconstructions.jpg) · [Gallery provenance and limitations](examples/GALLERY.md)
 
 ### Research at a glance
 
@@ -98,7 +96,7 @@ flowchart LR
 
 ```text
 ReconstructAI-Image-Inpainting/
-├── docs/ARCHITECTURES.md  # architecture diagrams and progression\n├── assets/
+├── assets/
 │   ├── banner.svg
 │   ├── model_dashboard.svg
 │   └── pipeline.svg
@@ -110,7 +108,7 @@ ReconstructAI-Image-Inpainting/
 ├── examples/
 │   └── README.md          # gallery publication policy
 ├── docs/
-│   ├── EXPERIMENT_LOG.md
+│   ├── ARCHITECTURES.md\n│   ├── NOTEBOOK_SOURCE_MAP.md\n│   ├── EXPERIMENT_LOG.md
 │   ├── QUALITY_DIAGNOSTIC.md
 │   ├── LIMITATIONS_AND_REVIEW.md
 │   └── REPRODUCIBILITY.md
@@ -142,7 +140,9 @@ The reusable `src.inference.reconstruct(model, image, mask, device)` function ac
 
 | Resource | What it contains |
 |---|---|
-| [Architecture diagrams](docs/ARCHITECTURES.md) | Pipeline, autoencoder, U-Net and conditional GAN |\n| [Notebook source map](docs/NOTEBOOK_SOURCE_MAP.md) | Maps actual Colab code cells to models and evaluation |\n| [Experiment log](docs/EXPERIMENT_LOG.md) | Model evolution and quantitative results |
+| [Architecture diagrams](docs/ARCHITECTURES.md) | Pipeline, autoencoder, U-Net and conditional GAN |
+| [Notebook source map](docs/NOTEBOOK_SOURCE_MAP.md) | Maps actual Colab code cells to models and evaluation |
+| [Experiment log](docs/EXPERIMENT_LOG.md) | Model evolution and quantitative results |
 | [Quality diagnostic](docs/QUALITY_DIAGNOSTIC.md) | 480-case region/mask study |
 | [Reproducibility](docs/REPRODUCIBILITY.md) | Dataset, tensor contract, evaluation protocols |
 | [Limitations and faculty review](docs/LIMITATIONS_AND_REVIEW.md) | Known failures and next steps |
@@ -154,7 +154,7 @@ The reusable `src.inference.reconstruct(model, image, mask, device)` function ac
 - Hair, facial features, glasses, skin texture and complex backgrounds can be distorted or blurred.
 - Synthetic masks are not a complete substitute for arbitrary user brush strokes.
 - Inpainting creates plausible content; it cannot guarantee recovery of the true missing content.
-- CelebA images, private uploads and model checkpoints are **not redistributed**.
+- The README gallery contains selected notebook-derived portrait outputs; review source-image redistribution permissions before further reuse. The raw CelebA dataset, private uploads and model checkpoints are not redistributed.
 
 ---
 
