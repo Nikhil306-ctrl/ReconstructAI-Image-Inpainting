@@ -21,6 +21,10 @@ A comparative deep-learning research project investigating **image inpainting us
 
 ![Reconstruction pipeline](assets/pipeline.svg)
 
+### Visual reconstruction gallery
+
+The genuine **Original → Masked → Reconstructed** gallery is being curated from executed notebook outputs. We will not publish substitute AI-generated faces, or present unverified sample outputs as research evidence. [See gallery publication requirements](examples/README.md).
+
 ### Research at a glance
 
 | Dataset | Experiments | Evaluation | Best masked MAE |
@@ -31,7 +35,7 @@ A comparative deep-learning research project investigating **image inpainting us
 
 ## Results
 
-![Comparative masked MAE](assets/performance.svg)
+![Model comparison dashboard — all ten variants](assets/model_dashboard.svg)
 
 Final comparative subset: **400 test images × 6 mask conditions × 10 variants**. Lower MAE is better. This subset is exploratory because test results were consulted during development.
 
@@ -90,7 +94,7 @@ flowchart LR
 ReconstructAI-Image-Inpainting/
 ├── docs/ARCHITECTURES.md  # architecture diagrams and progression\n├── assets/
 │   ├── banner.svg
-│   ├── performance.svg
+│   ├── model_dashboard.svg
 │   └── pipeline.svg
 ├── src/
 │   ├── inference.py       # 4-channel preprocessing + compositing
