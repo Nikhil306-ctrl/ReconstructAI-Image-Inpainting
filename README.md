@@ -17,7 +17,14 @@
 
 ## What is ReconstructAI?
 
-A comparative deep-learning research project investigating **image inpainting using convolutional autoencoders and conditional GANs**. Five model families were developed into ten experimental variants, with particular attention to reconstructing masked regions while preserving observed pixels.
+A comparative academic team research project investigating **image inpainting using convolutional autoencoders and conditional GANs**. Five model families were developed into ten experimental variants, with particular attention to reconstructing masked regions while preserving observed pixels.
+
+### Project at a glance
+
+- **My contribution (Nikhil Vijapur):** Worked across the team research lifecycle, including dataset preparation, mask/input design, model development and refinement, evaluation, visual diagnostics and research documentation.
+- **Main result:** Phase 5 reached masked MAE **0.07771**, masked PSNR **18.95 dB** and masked SSIM **0.5855** on the exploratory 400-image comparison across six mask conditions. These are historical notebook results, not a new independent training run.
+- **Engineering:** Four-channel PyTorch inference utilities, deterministic rectangle masks and synthetic contract tests for preserving visible pixels.
+- **Try it:** [Run the public utility tests](#clone-and-test-the-inference-utilities) or read the [reproducibility guide](docs/REPRODUCIBILITY.md). Trained weights and the complete training notebook are not published; the full model cannot be reproduced from this checkout alone.
 
 ![Reconstruction pipeline](assets/pipeline.svg)
 
@@ -41,9 +48,9 @@ Six mixed-region examples from the executed Colab notebook, showing **Original �
 
 ![Model comparison dashboard — all ten variants](assets/model_dashboard.svg)
 
-Final comparative subset: **400 test images × 6 mask conditions × 10 variants**. Lower MAE is better. This subset is exploratory because test results were consulted during development.
+Final comparative subset: **400 test images × 6 mask conditions × 10 variants**. Mask conditions are rectangular and irregular masks at 10%, 25% and 40% coverage. MAE, PSNR and SSIM are calculated on masked regions using pixels converted/clamped to [0,1]; PSNR is based on each image's masked MSE, and SSIM averages the local SSIM map over masked positions. Lower MAE is better. This subset is exploratory because test results were consulted during development.
 
-| Architecture / variant | Masked MAE ↓ | PSNR (dB) ↑ | SSIM ↑ |
+| Architecture / variant | Masked MAE ↓ | Masked PSNR (dB) ↑ | Masked SSIM ↑ |
 |---|---:|---:|---:|
 | Custom CNN | 0.09616 | 17.62 | 0.4920 |
 | Convolutional autoencoder | 0.10368 | 17.07 | 0.4700 |
@@ -90,7 +97,7 @@ flowchart LR
 3. **Input:** Three damaged normalized RGB channels plus one mask channel.
 4. **Models:** Custom CNN, autoencoder, U-Net, VAE, conditional GAN, and progressive optimized/enhanced/stabilized/refined variants.
 5. **Output:** Predicted RGB is composited *only* within missing regions.
-6. **Evaluation:** Masked MAE, PSNR, SSIM and visual review. Pixel metrics alone cannot verify realism.
+6. **Evaluation:** Masked MAE, masked PSNR, masked SSIM and visual review. Pixel metrics alone cannot verify realism.
 
 ## Repository and code
 
@@ -108,7 +115,9 @@ ReconstructAI-Image-Inpainting/
 ├── examples/
 │   └── README.md          # gallery publication policy
 ├── docs/
-│   ├── ARCHITECTURES.md\n│   ├── NOTEBOOK_SOURCE_MAP.md\n│   ├── EXPERIMENT_LOG.md
+│   ├── ARCHITECTURES.md
+│   ├── NOTEBOOK_SOURCE_MAP.md
+│   ├── EXPERIMENT_LOG.md
 │   ├── QUALITY_DIAGNOSTIC.md
 │   ├── LIMITATIONS_AND_REVIEW.md
 │   └── REPRODUCIBILITY.md
@@ -154,7 +163,7 @@ The reusable `src.inference.reconstruct(model, image, mask, device)` function ac
 - Hair, facial features, glasses, skin texture and complex backgrounds can be distorted or blurred.
 - Synthetic masks are not a complete substitute for arbitrary user brush strokes.
 - Inpainting creates plausible content; it cannot guarantee recovery of the true missing content.
-- The README gallery contains selected notebook-derived portrait outputs; review source-image redistribution permissions before further reuse. The raw CelebA dataset, private uploads and model checkpoints are not redistributed.
+- The README gallery contains selected notebook-derived portrait outputs; the official [CelebA research-use and redistribution terms](https://mmlab.ie.cuhk.edu.hk/projects/CelebA.html) require reviewing permission before publishing or reusing source-image portions. The raw CelebA dataset, private uploads and model checkpoints are not redistributed.
 
 ---
 
