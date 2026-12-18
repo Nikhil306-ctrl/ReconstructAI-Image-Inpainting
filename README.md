@@ -111,7 +111,8 @@ ReconstructAI-Image-Inpainting/
 │   ├── inference.py       # 4-channel preprocessing + compositing
 │   └── masks.py           # deterministic rectangle masks
 ├── tests/
-│   └── test_inference.py  # inference contract tests
+│   ├── test_inference.py  # inference contract tests
+│   └── test_masks.py      # binary mask reproducibility and coverage checks
 ├── examples/
 │   └── README.md          # gallery publication policy
 ├── docs/
@@ -136,7 +137,7 @@ python -m pytest -q
 
 The reusable `src.inference.reconstruct(model, image, mask, device)` function accepts a **compatible loaded PyTorch generator** and returns native 128 × 128 output plus a full-resolution composite that retains all visible original pixels.
 
-**The full trained model architecture definitions, checkpoint loader and complete training notebook are not yet integrated.** The utility tests use a synthetic generator for correctness checks; they do not test reconstruction quality. The repository is not yet a one-command trained-model deployment.
+**The full trained model architecture definitions, checkpoint loader and complete training notebook are not yet integrated.** The inference contract tests use a synthetic generator; separate mask tests check seeded reproducibility, binary values, coverage tolerance and input validation. Neither suite tests reconstruction quality. The repository is not yet a one-command trained-model deployment.
 
 ## Explore the research
 
